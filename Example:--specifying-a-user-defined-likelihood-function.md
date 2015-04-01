@@ -7,15 +7,12 @@ Assuming the user-defined likelihood is named _form_, estimation of a user-defin
 
 ## Example
 
-\details{
-\code{Rdistance} allows user-defined likelihood functions (see Examples).  Assuming the user defined likelihood is named <\emph{form}>,
-estimation of a user defined likelihood 
-requires that the following two functions be defined: 
+1 _form_.like - The likelihood:  This function defines the user-defined likelihood and should take the following inputs, in this order:
+   'a' = the parameter vector for the likelihood.
 
-\enumerate{
-\item <\emph{form}>.like - The likelihood:  This function defines the user-defined likelihood and should take the following inputs, in this order:
-    \itemize{
-        \item \code{a} = the parameter vector for the likelihood.
+
+
+
         \item \code{dist} = the vector of observed distances.
         \item \code{w.lo} = the left truncation (minimum distance).
         \item \code{w.hi} = the right truncation (maximum distance).
