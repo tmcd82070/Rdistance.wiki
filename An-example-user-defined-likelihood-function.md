@@ -1,0 +1,1 @@
+Detection functions are often fit using a small set of likelihood functions that lend themselves to the characterists of distance sampling data (e.g., half-normal, hazard rate, etc. -- see `F.dfunc.estim`.
