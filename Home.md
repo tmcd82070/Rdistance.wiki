@@ -9,6 +9,5 @@ This GitHub Wiki will be a place where we post information and examples that we 
 Relation to other distance sampling analysis software _(coming soon)_
 
 ## Examples
-A tutorial in analyzing line transect data using `Rdistance` _(coming soon)_
-
+[Rdistance tutorial for beginners](https://github.com/tmcd82070/Rdistance/wiki/Rdistance-tutorial-for-beginners)
 [Specifying a user-defined likelihood function](https://github.com/tmcd82070/Rdistance/wiki/Example:--specifying-a-user-defined-likelihood-function)
