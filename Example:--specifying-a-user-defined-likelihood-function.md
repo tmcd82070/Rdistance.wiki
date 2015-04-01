@@ -63,10 +63,13 @@ there are _p_ parameters in the likelihood.
     
     # Simulated vector of distances
     d <- rtriang(500, 100)  # true b = 100
+    hist(d)
+![](http://i58.tinypic.com/2yl5wyb.png)
     
     # Fit detection function with user-defined "triangular" likelihood
     tri.dfunc <- F.dfunc.estim( d, likelihood="triangular", w.hi=150 )
     plot(tri.dfunc)
+![](http://i60.tinypic.com/2yvsy8h.png)  
     
     # For triangular case, true effective strip width = tri.dfunc$g.x.scl*tri.dfunc$param / 2.  
     # ESW(tri.dfunc) may differ slightly due to numerical integration error.
