@@ -5,14 +5,16 @@ Assuming the user-defined likelihood is named _form_, estimation of a user-defin
 
 
 
-## Example
+## Details
 
 1. <form>.like - The likelihood: This function defines the user-defined likelihood and should
 take the following inputs, in this order:
-• a = the parameter vector for the likelihood.
-• dist = the vector of observed distances.
-• w.lo = the left truncation (minimum distance).
-• w.hi = the right truncation (maximum distance).
+• a = the parameter vector for the likelihood.  
+• dist = the vector of observed distances.  
+• w.lo = the left truncation (minimum distance).  
+• w.hi = the right truncation (maximum distance).  
+
+
 • series = the name of the expansion series. If the likelihood does not use a series, this
 function still requires a parameter named series.
 • expansions = the number of expansions. If the likelihood does not use expansions, this
