@@ -9,7 +9,7 @@ Assuming the user-defined likelihood is named _form_, estimation of a user-defin
 
 1. _form_.like - The likelihood: This function defines the user-defined likelihood and should
 take the following inputs, in this order:  
-• 'a' = the parameter vector for the likelihood.  
+• `a` = the parameter vector for the likelihood.  
 • 'dist' = the vector of observed distances.  
 • 'w.lo' = the left truncation (minimum distance).  
 • 'w.hi' = the right truncation (maximum distance).  
