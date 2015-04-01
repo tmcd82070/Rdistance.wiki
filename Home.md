@@ -1,6 +1,9 @@
 # Rdistance
 
-This will be a place where we post information and examples that we hope will be of use as you learn and use `Rdistance`.
+## Rdistance - Distance Sampling Analyses for Line Transect Data
+This package contains functions and associated routines to analyze line transect data, and functionality for point count data is forthcoming. A large suite of classical, parametric detection functions are included, and the package can also accommodate user-defined detection functions.
+
+This GitHub Wiki will be a place where we post information and examples that we hope will be of use as you learn and apply `Rdistance`.
 
 ## Information
 _Coming Soon_
