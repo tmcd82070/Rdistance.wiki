@@ -1,4 +1,3 @@
-#Rdistance Tutorial for Beginners
 **Jason D. Carlisle and Trent L. McDonald**
 
 **April 06, 2015**
