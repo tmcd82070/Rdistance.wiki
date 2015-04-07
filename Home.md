@@ -12,4 +12,4 @@ This GitHub Wiki will be a place where we post information and examples that we 
 
 ## Examples
 - [`Rdistance` tutorial for beginners](https://github.com/tmcd82070/Rdistance/wiki/Rdistance-tutorial-for-beginners)
-- [Specifying a user-defined likelihood function](https://github.com/tmcd82070/Rdistance/wiki/Example:--specifying-a-user-defined-likelihood-function)
+- [Specifying a user-defined likelihood function](https://github.com/tmcd82070/Rdistance/wiki/How-to-specify-a-user-defined-likelihood-function)
