@@ -38,8 +38,8 @@ there are _p_ parameters in the likelihood.
     # A user defined likelihood function: the triangular distribution on [0, b]
     
     # The likelihood
-    triangular.like <- function(b, dist, w.lo, w.hi,
-series="", expansions=0, scale=TRUE){
+    triangular.like <- function(b, dist, w.lo, w.hi, series="",
+                                expansions=0, scale=TRUE){
         L <- (2/b)*(1 - dist/b)
         L[ L < 0 ] <- 0
         L 
@@ -72,5 +72,6 @@ series="", expansions=0, scale=TRUE){
     plot(tri.dfunc)
 ![](http://i60.tinypic.com/2yvsy8h.png)  
     
-    # For triangular case, true effective strip width = tri.dfunc$g.x.scl*tri.dfunc$param / 2.  
+    # For triangular case, the true effective strip width
+    # is equal to tri.dfunc$g.x.scl*tri.dfunc$param / 2.  
     # ESW(tri.dfunc) may differ slightly due to numerical integration error.
