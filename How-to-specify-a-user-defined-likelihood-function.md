@@ -38,7 +38,8 @@ there are _p_ parameters in the likelihood.
     # A user defined likelihood function: the triangular distribution on [0, b]
     
     # The likelihood
-    triangular.like <- function(b, dist, w.lo, w.hi, series = "", expansions = 0, scale = TRUE){
+    triangular.like <- function(b, dist, w.lo, w.hi,
+series="", expansions=0, scale=TRUE){
         L <- (2/b)*(1 - dist/b)
         L[ L < 0 ] <- 0
         L 
