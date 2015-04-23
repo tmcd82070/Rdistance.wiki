@@ -18,4 +18,4 @@ The current release is [here](https://github.com/tmcd82070/Rdistance/releases).
 - [User-defined likelihood functions in `Rdistance`](https://github.com/tmcd82070/Rdistance/wiki/User-defined-likelihood-functions-in-Rdistance)
 
 ## Frequently Asked Questions
-- FAQs
+- [FAQs](https://github.com/tmcd82070/Rdistance/wiki/Frequently-asked-questions)
