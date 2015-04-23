@@ -16,3 +16,6 @@ The current release is [here](https://github.com/tmcd82070/Rdistance/releases).
 ## Tutorials
 - [`Rdistance` tutorial for beginners](https://github.com/tmcd82070/Rdistance/wiki/Rdistance-tutorial-for-beginners)
 - [User-defined likelihood functions in `Rdistance`](https://github.com/tmcd82070/Rdistance/wiki/User-defined-likelihood-functions-in-Rdistance)
+
+## Frequently Asked Questions
+- FAQs
