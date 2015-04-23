@@ -5,8 +5,8 @@ This GitHub Wiki will be a place where we post information and examples that we 
 
 `Rdistance` contains functions and associated routines to analyze line transect data, and functionality for point count data is forthcoming. A large suite of classical, parametric detection functions are included, and the package can also accommodate user-defined detection functions.
 
-## Current release
-Current release is [here](https://github.com/tmcd82070/Rdistance/releases)
+## Current Release
+The current release is [here](https://github.com/tmcd82070/Rdistance/releases).
 
 ## General Information
 - An introduction to distance sampling *(coming soon)*
@@ -14,5 +14,5 @@ Current release is [here](https://github.com/tmcd82070/Rdistance/releases)
 - How does `Rdistance` relate to other distance-sampling analysis software *(coming soon)*
 
 ## Tutorials
-- `Rdistance` tutorial for beginners *(coming soon)*
-- Specifying a user-defined likelihood function in `Rdistance` *(coming soon)*
+- [`Rdistance` tutorial for beginners](https://github.com/tmcd82070/Rdistance/wiki/Rdistance-tutorial-for-beginners)
+- [User-defined likelihood functions in `Rdistance`](https://github.com/tmcd82070/Rdistance/wiki/User-defined-likelihood-functions-in-Rdistance)
