@@ -9,9 +9,9 @@ This GitHub Wiki will be a place where we post information and examples that we 
 The current release is [here](https://github.com/tmcd82070/Rdistance/releases).
 
 ## General Information
-- An introduction to distance sampling *(coming soon)*
+- [Basic information on distance sampling](https://github.com/tmcd82070/Rdistance/wiki/Basic-information-on-distance-sampling)
 - General advice for designing distance-sampling studies *(coming soon)*
-- How does `Rdistance` relate to other distance-sampling analysis software *(coming soon)*
+- [How does `Rdistance` relate to other distance sampling analysis software?](https://github.com/tmcd82070/Rdistance/wiki/How-does-Rdistance-relate-to-other-distance-sampling-analysis-software%3F)
 
 ## Tutorials
 - [`Rdistance` tutorial for beginners](https://github.com/tmcd82070/Rdistance/wiki/Rdistance-tutorial-for-beginners)
