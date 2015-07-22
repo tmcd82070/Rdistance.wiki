@@ -15,6 +15,7 @@ The current release is [here](https://github.com/tmcd82070/Rdistance/releases).
 
 ## Tutorials
 - [`Rdistance` tutorial for beginners](https://github.com/tmcd82070/Rdistance/wiki/Rdistance-tutorial-for-beginners)
+- [Modeling abundance in relation to covariates](https://github.com/tmcd82070/Rdistance/wiki/Modeling-Abundance-in-Relation-to-Covariates)
 - [User-defined likelihood functions in `Rdistance`](https://github.com/tmcd82070/Rdistance/wiki/User-defined-likelihood-functions-in-Rdistance)
 
 ## Frequently Asked Questions
