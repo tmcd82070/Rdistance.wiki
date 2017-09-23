@@ -1,5 +1,7 @@
 # Rdistance
 
+**MAJOR UPDATE IN PROGRESS: The stable version of Rdistance is on CRAN (v. 1.3.2, released 7/22/2015). We are undertaking a major update during summer/fall 2017 in preparation for two workshops that depend on Rdistance. Primary new features include the ability to analyze data from point transects (1.3.2 only allowed line transects) and the ability to include covariates in the detection function (1.3.2 did not allow covariates). This Wiki has not yet been updated as part of the major overhaul.**
+
 ## Rdistance - Distance Sampling Analyses 
 This GitHub Wiki will be a place where we post information and examples that we hope will be of use as you learn and apply `Rdistance`.
 
