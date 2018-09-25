@@ -1,11 +1,41 @@
-# Rdistance
+<img src="README_files/RdistanceTopBanner.PNG" width="4032" />
 
-**MAJOR UPDATE IN PROGRESS: The stable version of Rdistance is on CRAN (v. 1.3.2, released 7/22/2015). We are undertaking a major update during summer/fall 2017 in preparation for two workshops that depend on Rdistance. Primary new features include the ability to analyze data from point transects (1.3.2 only allowed line transects) and the ability to include covariates in the detection function (1.3.2 did not allow covariates). This Wiki has not yet been updated as part of the major overhaul.**
+# Distance Sampling Analysis Made Easy in R
+
+**Description:**
+Distance-sampling is a popular method for abundance estimation in
+  ecology. This package contains functions and associated routines to analyze
+  distance-sampling data collected on point or line transects. 
+  Both types of transects are accomodated in one routine 
+  that accepts a regression-like formula. Abundance routines
+  perform automated bootstrapping and automated detection-function 
+  selection. Overall (study area) and site-level abundance estimates are
+  available. A large suite of classical, parametric detection functions are 
+  included, and the package can accommodate user-defined detection functions. 
+  
+<img src="README_files/RdistanceSeparator.PNG" width="4032" />
 
 ## Rdistance - Distance Sampling Analyses 
 This GitHub Wiki will be a place where we post information and examples that we hope will be of use as you learn and apply `Rdistance`.
 
 `Rdistance` contains functions and associated routines to analyze line-transect and point-based distance data. A large suite of classical, parametric detection functions are included, and the package can also accommodate user-defined detection functions.
+
+
+## MAJOR UPDATE COMPLETE
+
+The stable version of `Rdistance` on CRAN represents a major update 
+from the previous version. 
+New features include:
+* point transect analysis (v1.3.2 only allowed line transects)
+* covariates in the detection function (v1.3.2 did not allow covariates).  
+* non-parametric (smoothed) distance functions
+* enhanced plotting abilities
+* enhanced vignettes
+* many bug fixes
+
+<img src="README_files/RdistanceSeparator.PNG" width="4032" />
+
+
 
 ## Current Release
 The current release is [here](https://github.com/tmcd82070/Rdistance/releases).
