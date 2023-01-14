@@ -1,11 +1,9 @@
 <img src="https://github.com/tmcd82070/Rdistance/blob/master/README_files/RdistanceTopBanner.PNG" width="4032" />
 
 
-**Description:**
-Distance-sampling is a popular method for abundance estimation in
-  ecology. This package contains functions and associated routines to analyze
-  distance-sampling data collected on point or line transects. 
-  Both types of transects are accomodated in one routine 
+`Rdistance` contains functions and associated routines to analyze
+distance-sampling data collected on point or line transects. 
+  Both types of transects are accommodated in one routine 
   that accepts a regression-like formula. Abundance routines
   perform automated bootstrapping and automated detection-function 
   selection. Overall (study area) and site-level abundance estimates are
@@ -14,19 +12,6 @@ Distance-sampling is a popular method for abundance estimation in
 
 The best place to get started is probably with the **Tutorials** below.
   
-<img src="https://github.com/tmcd82070/Rdistance/blob/master/README_files/RdistanceSeparator.PNG" width="4032" />
-
-## MAJOR UPDATE COMPLETE
-
-The stable version of `Rdistance` on CRAN represents a major update 
-from the previous version. 
-New features include:
-* point transect analysis (v1.3.2 only allowed line transects)
-* covariates in the detection function (v1.3.2 did not allow covariates).  
-* non-parametric (smoothed) distance functions
-* enhanced plotting abilities
-* enhanced vignettes
-* many bug fixes
 <img src="https://github.com/tmcd82070/Rdistance/blob/master/README_files/RdistanceSeparator.PNG" width="4032" />
 
 
