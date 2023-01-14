@@ -11,7 +11,8 @@ knitr::opts_chunk$set(
   , out.width = "100%"
 )
 includeFigure = function(x) {
-  knitr::include_graphics(file.path("..", "README_files", x))
+  baseDir <- file.path("https://github.com", "tmcd82070", "Rdistance", "blob", "master","README_files")
+  knitr::include_graphics(file.path(baseDir, x))
 }
 ```
 
