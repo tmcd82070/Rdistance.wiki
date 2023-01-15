@@ -4,10 +4,12 @@
 `Rdistance` contains functions and associated routines for analysis of
 distance-sampling data collected on point or line transects.
 
+<img src="https://github.com/tmcd82070/Rdistance/blob/master/README_files/RdistanceSeparator.PNG" width="100%" />
+
 ## New to distance-sampling?
 
 Check out [Distance-sampling for the Average
-Joe](Distance-Sampling-for-the-Average-Joe.md) which describes the
+Joe](Distance-Sampling-for-the-Average-Joe) which describes the
 motivation and basic situation behind distance-sampling.
 
 <img src="https://github.com/tmcd82070/Rdistance/blob/master/README_files/RdistanceSeparator.PNG" width="100%" />

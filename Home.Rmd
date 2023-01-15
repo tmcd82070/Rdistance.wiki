@@ -24,9 +24,13 @@ includeFigure("RdistanceTopBanner.PNG")
 `Rdistance` contains functions and associated routines for analysis of
 distance-sampling data collected on point or line transects. 
 
+```{r}
+includeFigure("RdistanceSeparator.PNG")
+```
+
 ## New to distance-sampling? 
 
-Check out [Distance-sampling for the Average Joe](Distance-Sampling-for-the-Average-Joe.md)
+Check out [Distance-sampling for the Average Joe](Distance-Sampling-for-the-Average-Joe)
 which describes the motivation and basic situation behind distance-sampling. 
 
 
