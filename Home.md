@@ -1,26 +1,21 @@
 
 <img src="https://github.com/tmcd82070/Rdistance/blob/master/README_files/RdistanceTopBanner.PNG" width="100%" />
 
-<img src="https://github.com/tmcd82070/Rdistance/blob/master/README_files/RdistanceTopBanner.PNG" width="4032" />
+`Rdistance` contains functions and associated routines for analysis of
+distance-sampling data collected on point or line transects.
 
-`Rdistance` contains functions and associated routines to analyze
-distance-sampling data collected on point or line transects. Both types
-of transects are accommodated in one routine that accepts a
-regression-like formula. Abundance routines perform automated
-bootstrapping and automated detection-function selection. Overall (study
-area) and site-level abundance estimates are available. A large suite of
-classical, parametric detection functions are included, and the package
-can accommodate user-defined detection functions.
+## New to distance-sampling?
 
-The best place to get started is probably with the **Tutorials** below.
+Check out [Distance-sampling for the Average
+Joe](Distance-Sampling-for-the-Average-Joe.md) which describes the
+motivation and basic situation behind distance-sampling.
 
 <img src="https://github.com/tmcd82070/Rdistance/blob/master/README_files/RdistanceSeparator.PNG" width="100%" />
 
-<img src="https://github.com/tmcd82070/Rdistance/blob/master/README_files/RdistanceSeparator.PNG" width="4032" />
-
-<img src="https://github.com/tmcd82070/Rdistance/blob/master/README_files/RdistanceSeparator.PNG" width="4032" />
-
 ## Tutorials
+
+The best place to dive into analysis is probably one of the following
+**Tutorials** :
 
 - [`Rdistance` tutorial for
   beginners](https://github.com/tmcd82070/Rdistance/wiki/Rdistance-tutorial-for-beginners)
@@ -31,7 +26,7 @@ The best place to get started is probably with the **Tutorials** below.
 - [`Rdistance` reference
   manual](https://cran.r-project.org/web/packages/Rdistance/Rdistance.pdf)
 
-<img src="https://github.com/tmcd82070/Rdistance/blob/master/README_files/RdistanceSeparator.PNG" width="4032" />
+<img src="https://github.com/tmcd82070/Rdistance/blob/master/README_files/RdistanceSeparator.PNG" width="100%" />
 
 ## General Information
 
@@ -41,7 +36,7 @@ The best place to get started is probably with the **Tutorials** below.
 - [How does `Rdistance` relate to other distance sampling analysis
   software?](https://github.com/tmcd82070/Rdistance/wiki/How-does-Rdistance-relate-to-other-distance-sampling-analysis-software%3F)
 
-<img src="https://github.com/tmcd82070/Rdistance/blob/master/README_files/RdistanceSeparator.PNG" width="4032" />
+<img src="https://github.com/tmcd82070/Rdistance/blob/master/README_files/RdistanceSeparator.PNG" width="100%" />
 
 ## Frequently Asked Questions
 
