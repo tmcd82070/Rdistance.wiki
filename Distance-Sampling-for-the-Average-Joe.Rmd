@@ -26,137 +26,275 @@ includeFigure("RdistanceTopBanner.PNG")
 
 ## What Is Distance-Sampling?
 
-The term *distance-sampling* usually refers to a set of data collection and 
+The term *distance-sampling* refers to a set of data collection and 
 analysis methods designed to estimate density and 
 abundance of some object or target. Distance-sampling is popular in ecology 
-and wildlife studies where targets of interest are typically members of a particular 
+and wildlife studies where targets are typically members of a particular 
 animal species (e.g., deer, bears, nests, whales, etc.). 
+Distance-sampling represenct one of only two established methods
+for estimating ecological abundance, the 
+other being [capture-recapture](https://tmcd82070.github.com/mra/wiki). 
 
-In the field, distance-sampling studies are typically conducted from mobile
-observation platforms like airplanes, boats, trucks, or along walking 
-transects. Distance-sampling is one of only two established methods
-for estimating abundance in ecology and wildlife studies, the 
-other being [capture-recapture studies]{https://tmcd82070.github.com/mra/wiki). 
 
 In ecology and 
-wildlife researchers typically search for targets along defined sampling routes, called 
-"transects". When researchers sight targets from a platform that moves continuously
-and where targets can be sighted at any point, 
-we call this type of distance-sampling *line-transect sampling*.  
+wildlife, researchers typically search for targets from mobile 
+observation platforms (e.g., airplane, boat, truck) or 
+on-foot along defined sampling routes, called 
+transects. In situations where researchers can 
+sight targets at any point along the route, we 
+call distance-sampling *line-transect sampling*.
 A variation on line-transect sampling 
-is *point-transect* sampling 
-where observers stop and sight targets from a series of locations 
+is *point-transect* sampling wherein
+observers stop and sight targets at a series of locations 
 along the route.   
 
 Both line-transect and point-transect studies collect counts of 
-sighted 
-targets, off-transect or off-point 
-distances, and either the total transect length or total number of 
-observation points. 
+sighted targets and either total transect length or total number of 
+observation points. If detection of targets out to a distance 
+of $w$ is perfect, counts, transect length, and $w$ would be 
+sufficient to compute target density in the sampled area. Density 
+is simply the number of targets sighted 
+divided by the sampled area, which under perfect detection is 
+twice (assuming both sides of the transect are searched) the 
+search width $w$ times length of the transect (Figure 1). 
 
 
-While counting targets along search routes is common in ecology, 
-distance-sampling studies recognize that sighting probability typically declines 
-as distance from observers increases. In other words, targets close to 
+```{r simpTargetPlot, include=FALSE}
+
+# Target points
+Pt1 <- c(.55, .87)  
+Pt2 <- c(.30, .2)
+Pt3 <- c(.70, .38)
+
+# width
+w <- 0.15
+
+# y coordinates of two transects
+tranY <- c(0.75, 0.25)
+
+# x coords of transects
+tranX <- c(0.05, 0.95)
+
+plotSimpleTargets <- function(){
+  
+  par(mar = c(3,0,3,0) + 0.1, pty = "s")
+  plot(c(0,1), c(0,1), type="n"
+       , xlab=""
+       , ylab=""
+       , xaxt = "n"
+       , yaxt = "n")
+  axis(1, at = tranX)
+  axis(2, at = tranY)
+  axis(2, at = tranY[1] + c(-w,w), line = -1, tick = FALSE, cex.axis=.75)
+  axis(2, at = tranY[2] + c(-w,w), line = -1, tick = FALSE, cex.axis=.75)
+
+  # plot w first
+  tranPolyX <- c( tranX 
+                  , rep(tranX[2], 2)
+                  , rev(tranX)
+                  , tranX[1]
+                  )
+  tranPolyY <- c( rep(tranY[1] + w,2)
+                  , tranY[1] + c(w, -w)
+                  , rep(tranY[1]-w,2)
+                  , tranY[1]
+                  )
+  polygon(tranPolyX
+          , tranPolyY
+          , density = 30
+          , col = "lightgrey")
+  tranPolyY <- tranPolyY + diff(tranY)
+  polygon(tranPolyX
+          , tranPolyY
+          , density = 30
+          , col = "lightgrey")
+  
+
+  # transects
+  lines(tranX, rep(tranY[1], 2), lwd = 1)
+  lines(tranX, rep(tranY[2], 2), lwd = 1)
+  # lines(rep(tranX[2], 2), tranY, lwd = 1)
+  
+  # arrows
+  polygon( tranX[2] + c(-0.03, -0.03, 0, -0.03), tranY[1] + c(-0.02, 0.02, 0.0, -0.02), col = "black")
+  polygon( tranX[1] + c(0.02, 0.02, 0.0, 0.02), tranY[2] + c(-0.02, 0.02, 0.0, -0.02), col = "black")
+  # polygon( tranX[2] + c(0.01, -0.01, 0.0, 0.01), tranY[2] + c(0.02, 0.02, 0.0, 0.02), col = "black")
+  text(tranX[1], tranY[1]-0.02, "Transect", adj = 0, cex = .75)
+
+  # Targets
+  points(Pt1[1], Pt1[2], pch = 16, col = "black")
+  points(Pt2[1], Pt2[2], pch = 16, col = "black")
+  points(Pt3[1], Pt3[2], pch = 1, col = "black")
+
+  # text(Pt1[1], Pt1[2]+0.05, "Target 1")
+  # text(Pt2[1], Pt2[2]-0.05, "Target 2")
+  # text(Pt3[1], Pt3[2]+0.05, "Target 3")
+
+  mtext(side = 3, text = "Study area", at = 0, adj = 0, line = -1)
+
+  
+  # lines(tranX + c(0, w), rep(tranY[1]+w, 2), lwd = 1, lty = 2)
+  # lines(tranX + c(0, -w), rep(tranY[1]-w, 2), lwd = 1, lty = 2)
+  # 
+  # lines(tranX + c(0, w), rep(tranY[2]-w, 2), lwd = 1, lty = 2)
+  # lines(tranX + c(0, -w), rep(tranY[2]+w, 2), lwd = 1, lty = 2)
+  
+}
+```
+
+```{r PerfectDetectionFig, echo=FALSE}
+
+fig.cap = paste0("Illustration of line-transects assuming  perfect detection within ", w, " of the transects. Detected targets are dots. Density is number of targets seen divided by twice the width times transect length.")
+
+# a figure showing perfect detection huristic
+
+plotSimpleTargets()
+
+# fill in undetected point
+points(Pt3[1], Pt3[2], pch = 16, col = "black")
+
+text( .75, tranY[2] - w + 0.03, "Sampled Area", col="lightgrey")
+text( .75, tranY[2] - w + 0.03, "Sampled Area", col="lightgrey")
+text( .5, .05, paste0("Density = n/(2wL)"), cex=.75, col="blue")
+text( .5, .005, paste0("= 3/(2(", w, ")(", 2*diff(tranX), ")) = "
+                      , round(3 / (2*w*2*diff(tranX)), 2)), cex=.75, col="blue")
+
+
+```
+
+## The Problem
+
+In the real world, the probability of detecting a target usually declines 
+as distance from observers increases. Targets close to 
 the transects are easier to see and include than targets farther from transects.
-Uncorrected, declining detection probabilities give researchers the impression 
-that more targets exist near transects than farther away even if target density is 
-constant. This situation causes uncorrected density estimates to be too low 
-(we say "biased low") because researchers do not really know the size of the 
-area they sampled. 
+Researchers who do not recognize a decline in detection probabilities 
+believe that observers sight targets equally out to distance *w* and compute 
+the area sampled as *a* = *2wL* or *a = p* $\pi$ $w^2$, where *L* is 
+the length of sampled transects and *p* is the 
+number of points sampled (these equations assume 
+both sides of a survey route and all directions from 
+points were observed, hence the 2 and $\pi$).
+Naive analysts then compute density estimates as the number of 
+observed targets divided by area sampled (i.e., *n/a*), 
+but this naive density is too low because 
+*a* is too large (Figure 2).
+Naive, uncorrected density estimates are too low
+(we say "biased low") because researchers 
+believe they have sampled more territory than 
+they actually have. 
 
-To compensate, distance-sampling studies estimate the *effective* area 
-sampled by researchers and use this area to compute density.  To 
-estimate the effectively sampled area, additional information on 
-target location relative to observers is required. 
-The key feature of distance-sampling studies is that, in 
-addition to basic counts, they  
-collect perpendicular distances between 
-sighted targets and the search route (Figure 1). 
+The central analysis task associated with 
+distance-sampling is to correct for this
+declination in detection probabilities. In other words, 
+analysts must correct for the fact that,
+proportionally, more far-away targets are missed
+than nearby targets. 
+
+
+
+```{r missedDetectionFig, echo=FALSE, fig.cap = paste0("Illustration of line-transects when detection declines with distance. ", "Targets far from the transects go undetected. Naive density is too low because putative area sampled is too large.")}
+plotSimpleTargets()
+
+text(Pt3[1], Pt3[2]+.05, "Undetected target", cex = .5)
+
+text( .5, .05, paste0("Naive Density = n/(2wL)"), cex=.75, col="blue")
+text( .5, .005, paste0("= 2/(2(", w, ")(", 2*diff(tranX), ")) = "
+                      , round(2 / (2*w*2*diff(tranX)), 2)), cex=.75, col="blue")
+
+
+```
+
+## The Distance-Sampling Solution
+
+Distance-sampling studies essentially correct for the 
+"missing" targets that should have been detected far from the transects.   
+To do this, distance-sampling studies essentially make two assumptions
+so that an *effective* sampling area can be computed. 
+The effective area sampled is then used 
+to compute the corrected density estimates.  
+
+To estimate the effectively sampled area, assumptions and 
+additional information about 
+target locations relative to observers are required. 
+Distance-sampling studies not only collected basic 
+target counts and transect lengths, they
+also collect perpendicular distances between 
+sighted targets and the search route (Figure 3).
+Collection of perpendicular distances, 
+from sampling route to target, is what gives
+distance-sampling its name and is the method's 
+distinguishing feature. These off-transect distances 
+will be used to actually estimate the decline in 
+detection probabilities, but only after making two 
+key assumptions. 
 
 
 
 ```{r lineLayoutFigure, echo=FALSE, fig.cap = "Schematic layout of a line-transect study. Observers traverse transects (black arrows) and sight targets (dots).  Off-transect perpendicular distances are calculated (red dashes)."}
 # a figure showing the typical line and point transect huristic
-Pt1 <- c(.55, .8)
-Pt2 <- c(.30, .25)
-sPt1 <- c(0.33, 0.67) # a point on one of the lines
-sPt2 <- c(0.4, 0.33) # another point on one of the lines
-par(mar = c(0,0,1,0) + 0.1)
-plot(c(0,1), c(0,1), type="n", xaxt = "n", yaxt = "n", xlab="", ylab="")
-lines(c(0.05, 0.95), rep(sPt1[2], 2), lwd = 1)
-lines(c(0.05, 0.95), rep(sPt2[2], 2), lwd = 1)
-lines(c(0.95, 0.95), c(sPt1[2], sPt2[2]), lwd = 1)
-# arrows
-polygon(c(0.93, 0.93, 0.95, 0.93), sPt1[2] + c(-0.02, 0.02, 0.0, -0.02), col = "black")
-polygon(0.05 + c(0.02, 0.02, 0.0, 0.02), sPt2[2] + c(-0.02, 0.02, 0.0, -0.02), col = "black")
-polygon(0.95 + c(0.01, -0.01, 0.0, 0.01), sPt2[2] + c(0.02, 0.02, 0.0, 0.02), col = "black")
-text(0.05, sPt1[2]-0.02, "Transect", adj = 0)
+plotSimpleTargets()
 
-points(c(Pt1[1], Pt2[1]), c(Pt1[2], Pt2[2]), pch = 16, col = "black")
+# fill in undetected point
+points(Pt3[1], Pt3[2], pch = 16, col = "black")
+
+# Observation points
+sPt1 <- c(0.33, tranY[1]) 
+sPt2 <- c(0.4, tranY[2]) 
+sPt3 <- c(.76, tranY[2])
+
 lines(c(sPt1[1], Pt1[1]), c(sPt1[2], Pt1[2]), lwd = 2, col = "blue")
 lines(c(sPt2[1], Pt2[1]), c(sPt2[2], Pt2[2]), lwd = 2, col = "blue")
+lines(c(sPt3[1], Pt3[1]), c(sPt3[2], Pt3[2]), lwd = 2, col = "blue")
 lines(rep(Pt1[1],2), c(sPt1[2], Pt1[2]), lwd = 2, lty = 2, col = "red")
 lines(rep(Pt2[1],2), c(sPt2[2], Pt2[2]), lwd = 2, lty = 2, col = "red")
-text(mean(c(sPt1[1], Pt1[1])) - 0.05, mean(c(sPt1[2], Pt1[2])), "Sighting distance", adj = 1, col="blue")
-text( Pt1[1] + 0.02, mean(c(sPt1[2], Pt1[2])), "Off-transect distance", adj = 0, col ="red")
+lines(rep(Pt3[1],2), c(sPt3[2], Pt3[2]), lwd = 2, lty = 2, col = "red")
 
-text(Pt1[1], Pt1[2]+0.05, "Target 1")
-text(Pt2[1], Pt2[2]-0.05, "Target 2")
+text(mean(c(sPt1[1], Pt1[1])) - 0.05, mean(c(sPt1[2], Pt1[2])), "Sighting\ndistance", adj = 1, col="blue", cex = 0.75)
+text( Pt1[1] + 0.02, mean(c(sPt1[2], Pt1[2])), "Off-transect\ndistance", adj = 0, col ="red" 
+      , cex = 0.75)
 
-mtext(side = 3, text = "Study area", at = 0, adj = 0, line = -1)
 
 ```
 
-## The Central Problem
 
 
-Naive analysts that do not recognize a real 
-decline in detection probabilities believe that observers 
-sight targets equally out to some distance $w$ and compute 
-the area sampled as $a$ = $2wL$ or $a$ = $p\pi w^2$, where $L$ is 
-the length of sampled transects and $p$ is the 
-number of points sampled (these equations assume 
-both sides of a survey route and all directions from 
-points were observed, hence the `2` and `$\pi$`).  Naive
-analysts compute density estimates as the number of 
-observed targets divided by area sampled (i.e., $n/a$), 
-but this naive density is too low because 
-$a$ is too large.  $a$ is too large because 
-detection probabilities decline with distance.  
+### Assumption 1: Random Target Distribution
 
-The central analysis task associated with analysis of
-distance-sampling data is correction for the 
-declination in detection probabilities. In other words, 
-analysts must correct for the fact that,
-proportionally, more far-away targets are missed
-than nearby targets. In addition, all targets 
-go undetected at large distances simply because 
-they cannot be seen. 
+To correct for declining detection probabilities, we must
+assume something about the distribution of targets in the 
+study area.  Otherwise, we have basis to infer missed 
+targets at any distance. In almost all distance-analysis studies, 
+we assume targets are randomly distributed 
+relative to survey paths or point.  If true, 
+perpendicular distances between routes and targets 
+will be evenly distributed between 0 
+and $w$ under perfect detection (Figure 4). 
+If this assumption holds, and we see a decline in the 
+number of observations far away from routes, we can 
+infer that detection declines far from the observers, and not that 
+fewer targets exist far from the observers.  In short, we can infer that we
+missed some far-away targets if this assumption is true. 
 
-## Analysis Assumption 1: Random Target Distribution
-
-If we assume targets are randomly distributed 
-relative to survey paths or point, all distances between 0 
-and $w$ will be equally represented  
-if detection probability is constant and 
-unrelated to distance (Figure 2).  When distance-sampling, 
-large distances are artificially under-represented 
-relative to constant detection if we again assume that targets 
-are randomly distributed relative to survey paths 
-or points (Figure 3).  This fact, which depends on targets 
-being randomly distributed relative to the observers,
+Under this assumption and if detection declines with distance, 
+large distances will be artificially under-represented 
+relative to short distances (Figure 5).  This assumed fact
 allows us to estimate the decline in detection probabilities
-because the difference between uniform and observed
-distances is the difference in detection probability. 
-We can then estimate detection decline 
+because the difference between a constant number of detections 
+for every distance and the observed number of detections 
+at every distance is an estimate of detection probability 
+decline. In other words, if this assumption is true
+we can estimate detection decline 
 as the difference between a uniform distance histogram and 
-the realized distance histogram (Figure 4). This difference 
+the realized distance histogram (Figure 5). This difference 
 between the theoretical and observed 
 histograms is the key 
 to (classical) distance sampling analysis. 
  
-```{r basicDistPlotFunction, include = FALSE}
+ 
+
+```{r basicDistPlotFunction, include = FALSE, eval=FALSE}
+# here!!!! 
+
  distPlot <- function(truth = "halfnorm"){
    set.seed(9988833)
   
@@ -225,9 +363,9 @@ p1 <- ggMarginal(p, type="histogram")
    lines(xH, 50 + yH)
 
  }
- ```
+```
 
-``{r uniDistPlot, fig.width = 6, fig.width = 6, fig.cap = paste(uniCaption)}
+```{r uniDistPlot, fig.width = 6, fig.width = 6, fig.cap = paste(uniCaption), eval=FALSE}
 uniCaption = paste("Figure 2:",
   "Targets (left: dots) randomly distributed relative", 
   "to the transect (left: black line).  Assuming perfect detection in a", 
@@ -238,7 +376,7 @@ uniCaption = paste("Figure 2:",
 distPlot("uniform")  
 ``` 
 
-``{r uniDistPlot, fig.width = 6, fig.width = 6, fig.cap = paste(uniCaption)}
+```{r uniDistPlot2, fig.width = 6, fig.width = 6, fig.cap = paste(uniCaption), eval=FALSE}
 uniCaption = paste("Figure 3:",
   "Targets (left: dots) as in Figure 2 randomly distributed relative", 
   "to the transect (left: black line).",
@@ -251,7 +389,7 @@ uniCaption = paste("Figure 3:",
 distPlot("halfnorm")  
 ``` 
 
-```{r detFuncDiff, fig.width = 6, fig.height = 6, fig.cap = uniCaption}
+```{r detFuncDiff, fig.width = 6, fig.height = 6, fig.cap = uniCaption, eval=FALSE}
 uniCaption = paste("Figure 4:",
   "Theoretical (black) and observed (red) distance distributions.", 
   "The proportion of missed targets is the area of the grey polygon.")
@@ -275,7 +413,7 @@ polygon(xP, yP, col = "grey")
 text(14, 0.85, "Missed targets", adj = 1)
 ```
 
-## Analysis Assumption 2: Perfect Detection at 0
+### Assumption 2: Perfect Detection at 0
 
 The second assumption we need to analyze 
 distance-sampling data is that observers 
@@ -305,217 +443,6 @@ As detection probabilities decline, observers miss as many objects
 includeFigure("RdistanceSeparator.PNG")
 ```
 
-## General Features of **`Rdistance`**   
-
-**Rdistance** contains a set of
-  functions to conduct 
-  distance-sampling analyses from data collected on point or line transects. 
-  The primary routines fit models (likelihood functions) to observed 
-  distances. Other routines use the fitted likelihoods
-  to estimate effective sampling distances and probability of detection. 
-  From probability of detection, density and abundance in the study area 
-  is estimated without observation bias. 
-  
-The likelihoods, or distance models, in **Rdistance** are 
-  specified  using regression-like formula (similar 
-  to `lm`, `glm`, etc.). Likelihoods can be functions of 
-  detection or transect-level covariates. Abundance routines accept fitted likelihood
-  objects and perform automated bootstrapping to estimate confidence intervals. 
-  Overall (study area) and site-level (transect or point) 
-  abundance estimates are available. A large suite of classical, 
-  parametric detection functions are 
-  included along with some uncommon parametric 
-  functions (e.g., Gamma, negative exponential) and non-parametric
-  smoothed distance functions. Custom (user-defined) detection functions
-  are easily implemented (see vignette). 
-  The help files and vignettes have been 
-  vetted by multiple authors and tested in workshop 
-  settings. Plot methods for distance function objects are included. 
-  
-  
-**Rdistance Resources:** The best place to learn about `Rdistance` is at a workshop, 
-processing a vignette, or the package's [GitHub Wiki](https://github.com/tmcd82070/Rdistance/wiki).
-
-```{r}
-includeFigure("RdistanceSeparator.PNG")
-```
-<!-- <img src="README_files/RdistanceSeparator.PNG" width="4032" /> -->
-
-
-## Installation
-
-You can install the development version of Rdistance from [GitHub](https://github.com/) with:
-
-**Stable version:** 
-``` r
-install.packages("Rdistance")
-```
-
-**Development version:** Directly from GitHub using the `devtools` package:
-
-``` r
-if( !require("devtools") ){
-  install.packages("devtools")
-}
-devtools::install_github("tmcd82070/Rdistance")
-```
-
-```{r}
-includeFigure("RdistanceSeparator.PNG")
-```
-
-## Examples 
-
-These examples show the basic workflow of a distance-sampling analysis in 
-`Rdistance`:
-
-### Line Transects - No Covariates
-
-```{r sparrowData, echo=TRUE}
-library(Rdistance)
-
-# Example data
-data("sparrowDetectionData")
-data("sparrowSiteData")
-head(sparrowDetectionData)
-head(sparrowSiteData)
-```
-
-```{r lineHazrateExample, echo=TRUE}
-dfuncFit <- dfuncEstim(dist ~ 1
-                   , detectionData = sparrowDetectionData
-                   , likelihood = "hazrate")
-dfuncFit <- abundEstim(dfuncFit
-         , detectionData = sparrowDetectionData
-         , siteData = sparrowSiteData
-         , area = units::set_units(2500, "hectares"), ci=NULL)
-print(dfuncFit)
-plot(dfuncFit)
-```
-
-
-### Line Transects - With Vegetation Covariate
-
-```{r lineHazrateExampleCovars, echo=TRUE}
-dfuncFit <- dfuncEstim(dist ~ bare
-                   , detectionData = sparrowDetectionData
-                   , siteData = sparrowSiteData
-                   , likelihood = "hazrate")
-dfuncFit <- abundEstim(dfuncFit
-         , detectionData = sparrowDetectionData
-         , siteData = sparrowSiteData
-         , area = units::set_units(2500, "hectares"), ci=NULL)
-print(dfuncFit)
-plot(dfuncFit, newdata = data.frame(bare = c(30, 40, 50)), lty = 1)
-```
-
-### Point Transects - No Covariates
-
-```{r thrasherData, echo=TRUE}
-# Example data
-data("thrasherDetectionData")
-data("thrasherSiteData")
-head(thrasherDetectionData)
-head(thrasherSiteData)
-```
-
-```{r pointHazrateExample, echo=TRUE}
-dfuncFit <- dfuncEstim(dist ~ 1
-                   , detectionData = thrasherDetectionData
-                   , likelihood = "hazrate"
-                   , pointSurvey = TRUE)
-dfuncFit <- abundEstim(dfuncFit
-         , detectionData = thrasherDetectionData
-         , siteData = thrasherSiteData
-         , area = units::set_units(100, "acres"), ci=NULL)
-print(dfuncFit)
-plot(dfuncFit)
-```
-
-### Point Transects - With Vegetation Covariates
-
-```{r pointHazrateExampleCovars, echo=TRUE}
-dfuncFit <- dfuncEstim(dist ~ bare + shrub
-                   , detectionData = thrasherDetectionData
-                   , siteData = thrasherSiteData
-                   , likelihood = "hazrate"
-                   , pointSurvey = TRUE)
-dfuncFit <- abundEstim(dfuncFit
-         , detectionData = thrasherDetectionData
-         , siteData = thrasherSiteData
-         , area = units::set_units(100, "acres"), ci=NULL)
-print(dfuncFit)
-plot(dfuncFit, newdata = data.frame(bare = c(30, 35, 40)
-                                  , shrub = 20)
-     , lty = 1)
-```
-
-<!-- github CI examples for auto rendering of Rmd <https://github.com/r-lib/actions/tree/v1/examples>. -->
-
-```{r}
-includeFigure("RdistanceSeparator.PNG")
-```
-
-
-# RECENT CHANGES
-
-**Version 2.2.0: Major Update** (Fall 2022)
-
-New features:
-
-* Measurement units on all distances are **required** 
-* Allowed expansions and covariates in the same distance function
-* Renamed "uniform" likelihood to "logistic". Uniform is deprecated.
-* Added covariates to Gamma likelihood estimation
-* Added color to printed output in RStudio
-* Reformatted output of abundance results
-* Updated starting values for faster estimation
-* Bug fixes:
-  * Fixed issue with contrasts in model.matrix
-  * Fixed issue with no observations during bootstrapping
-  * Fixed issues with changing scale locations (i.e., x.scl and g.x.sxl)
-  * Fixed ESW for w.lo > 0
-  * Restricted likelihood values to be positive
-* Substantial documentation updates
-* Substantial testing facilities added. 
-
-
-**Version 2.1.3: Bug Fixes**
-
-* Fixed scaling error in the Gamma likelihood causing mode to be less than 1.0
-* Fixed inverted plots that occured when w.lo > 0 (left-trunctation)
-* Fixed bug in `autoDistSamp` when `bySite=TRUE`
-* Fixed bug causing bootstrap failure of point transect surveys 
-when `siteData` contained only one column 
-
-
-
-**Version 2.1.2: A Major Update**
-
-New features included:
-
-* Point transect analysis (v1.3.2 only allowed line transects)
-* Covariates in the detection function (v1.3.2 did not allow covariates).  
-* Non-parametric (smoothed) distance functions
-* Enhanced plotting abilities
-* Enhanced vignettes
-* Many bug fixes
-
-```{r}
-includeFigure("RdistanceSeparator.PNG")
-```
-
-
-## Past Workshops
-
-* *Distance Sampling: Conventional and Hierarchical Methods for Abundance in R*
-    * Full-day workshop, 10/29/2017, The Society for Marine Mammalogy, Halifax, Nova Scotia
-* *Distance Sampling: Conventional and Hierarchical Methods for Abundance in R*
-    * Full-day workshop, 9/23/2017, The Wildlife Society, Albuquerque, NM
- 
-```{r}
-includeFigure("RdistanceSeparator.PNG")
-```
 
 ## Contact
 
