@@ -1,9 +1,5 @@
-Distance Sampling for the Average Joe
-================
 Trent McDonald
 Last updated 2023-01-16
-
-<img src="https://github.com/tmcd82070/Rdistance/blob/master/README_files/RdistanceTopBanner.PNG" width="100%" />
 
 ## What Is Distance-Sampling?
 

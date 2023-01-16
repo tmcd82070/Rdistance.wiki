@@ -1,5 +1,4 @@
 ---
-title: Distance Sampling for the Average Joe
 author: Trent McDonald
 date: Last updated `r format(Sys.Date())`
 output: github_document
@@ -20,9 +19,6 @@ includeFigure = function(x) {
 }
 ```
 
-```{r}
-includeFigure("RdistanceTopBanner.PNG")
-```
 
 ## What Is Distance-Sampling?
 
