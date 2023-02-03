@@ -21,12 +21,12 @@ includeFigure = function(x) {
 
 
 
-*Distance-sampling* refers to a set of data collection and 
-analysis methods designed to estimate density and 
+*Distance-sampling* refers to the data collection and 
+analysis methods that estimate density and 
 abundance of some object or target. Distance-sampling is popular in ecology 
 and wildlife studies where targets are typically members of a particular 
 animal species (e.g., deer, bears, nests, whales, etc.). 
-Distance-sampling represenct one of only two established methods
+Distance-sampling represents one of only two established methods
 for estimating ecological abundance, the 
 other being [capture-recapture](https://tmcd82070.github.com/mra/wiki). 
 
@@ -46,12 +46,12 @@ along the route.
 Both line-transect and point-transect studies collect counts of 
 sighted targets and either total transect length or total number of 
 observation points. If detection of targets out to a distance 
-of $w$ is perfect, counts, transect length, and $w$ would be 
+of *w* is perfect, counts, transect length, and *w* would be 
 sufficient to compute target density in the sampled area. Density 
 is simply the number of targets sighted 
 divided by the sampled area, which under perfect detection is 
 twice (assuming both sides of the transect are searched) the 
-search width $w$ times length of the transect (Figure 1). 
+search width *w* times length of the transect (Figure 1). 
 
 
 ```{r simpTargetPlot, include=FALSE}
@@ -72,7 +72,9 @@ tranX <- c(0.05, 0.95)
 
 plotSimpleTargets <- function(){
   
-  par(mar = c(3,0,3,0) + 0.1, pty = "s")
+  par(mar = c(3,0,3,0) + 0.1
+      , pty = "s"
+      , bg = "transparent")
   plot(c(0,1), c(0,1), type="n"
        , xlab=""
        , ylab=""
@@ -139,7 +141,7 @@ plotSimpleTargets <- function(){
 
 ```{r PerfectDetectionFig, echo=FALSE}
 
-fig.cap = paste0("Illustration of line-transects assuming  perfect detection within ", w, " of the transects. Detected targets are dots. Density is number of targets seen divided by twice the width times transect length.")
+fig.cap = paste0("*Illustration of line-transects assuming  perfect detection within ", w, " of the transects. Detected targets are dots. Density is number of targets seen, i.e., 3, divided by the area sampled which is twice the width times transect length (2wL).*")
 
 # a figure showing perfect detection huristic
 
@@ -157,6 +159,9 @@ text( .5, .005, paste0("= 3/(2(", w, ")(", 2*diff(tranX), ")) = "
 
 ```
 
+***Figure 1***: `r fig.cap`
+
+
 ## The Problem
 
 In the real world, the probability of detecting a target usually declines 
@@ -164,7 +169,7 @@ as distance from observers increases. Targets close to
 the transects are easier to see and include than targets farther from transects.
 Researchers who do not recognize a decline in detection probabilities 
 believe that observers sight targets equally out to distance *w* and compute 
-the area sampled as *a* = *2wL* or *a = p* $\pi$ $w^2$, where *L* is 
+the area sampled as *a* = *2wL* or *a = p* $\pi w^2$, where *L* is 
 the length of sampled transects and *p* is the 
 number of points sampled (these equations assume 
 both sides of a survey route and all directions from 
@@ -187,7 +192,7 @@ than nearby targets.
 
 
 
-```{r missedDetectionFig, echo=FALSE, fig.cap = paste0("Illustration of line-transects when detection declines with distance. ", "Targets far from the transects go undetected. Naive density is too low because putative area sampled is too large.")}
+```{r missedDetectionFig, echo=FALSE}
 plotSimpleTargets()
 
 text(Pt3[1], Pt3[2]+.05, "Undetected target", cex = .5)
@@ -198,6 +203,9 @@ text( .5, .005, paste0("= 2/(2(", w, ")(", 2*diff(tranX), ")) = "
 
 
 ```
+
+***Figure 2***: *Illustration of line-transects when detection declines with distance. Targets far from the transects go undetected. Here, naive density is targets seen, i.e., 2, not 3, divided by putative area sampled. Naive density is too low because putative area sampled is too large.*
+
 
 ## The Distance-Sampling Solution
 
@@ -225,7 +233,7 @@ key assumptions.
 
 
 
-```{r lineLayoutFigure, echo=FALSE, fig.cap = "Schematic layout of a line-transect study. Observers traverse transects (black arrows) and sight targets (dots).  Off-transect perpendicular distances are calculated (red dashes)."}
+```{r lineLayoutFigure, echo=FALSE}
 # a figure showing the typical line and point transect huristic
 plotSimpleTargets()
 
@@ -248,9 +256,9 @@ text(mean(c(sPt1[1], Pt1[1])) - 0.05, mean(c(sPt1[2], Pt1[2])), "Sighting\ndista
 text( Pt1[1] + 0.02, mean(c(sPt1[2], Pt1[2])), "Off-transect\ndistance", adj = 0, col ="red" 
       , cex = 0.75)
 
-
 ```
 
+***Figue 3***: *Schematic layout of a line-transect study. Observers traverse transects (black arrows) and sight targets (dots).  Off-transect perpendicular distances are calculated (red dashes).*
 
 
 ### Assumption 1: Random Target Distribution
@@ -263,7 +271,7 @@ we assume targets are randomly distributed
 relative to survey paths or point.  If true, 
 perpendicular distances between routes and targets 
 will be evenly distributed between 0 
-and $w$ under perfect detection (Figure 4). 
+and *w* under perfect detection (Figure 4). 
 If this assumption holds, and we see a decline in the 
 number of observations far away from routes, we can 
 infer that detection declines far from the observers, and not that 
@@ -438,7 +446,8 @@ As detection probabilities decline, observers miss as many objects
 includeFigure("RdistanceSeparator.PNG")
 ```
 
+### *Remainder of this document is under Development*
 
 ## Contact
 
-Questions or interested in a future workshop? Contact the maintainer: Trent McDonald (trent@mcdonalddatasciences.com) 
+Questions? Contact the maintainer: Trent McDonald (trent@mcdonalddatasciences.com) 
