@@ -20,9 +20,8 @@ includeFigure = function(x) {
 ```
 
 
-## What Is Distance-Sampling?
 
-The term *distance-sampling* refers to a set of data collection and 
+*Distance-sampling* refers to a set of data collection and 
 analysis methods designed to estimate density and 
 abundance of some object or target. Distance-sampling is popular in ecology 
 and wildlife studies where targets are typically members of a particular 
