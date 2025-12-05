@@ -1,5 +1,0 @@
-`Rdistance` is one of several options for analyzing distance-sampling data.  Other common options include Program DISTANCE, the R package `Distance` (or one of its relatives like `mrds`, etc.), or the R package `unmarked`.  Each option has its strengths and weaknesses, and we are in the process of producing a detailed comparison of features available in each option (forthcoming).
-
-`Rdistance` is being developed by a team of statisticians and ecologists, and our intent is for `Rdistance` to provide rigorous and flexible analysis of distance-sampling data. We understand that beginning users often need software that is both easy to use and easy to understand, and that advanced users often require greater flexibility and customization. Our aim is to meet the demands of both user groups.
-
-`Rdistance` is under active development, so please contact us with issues, feature requests, etc. through the [Issues page](https://github.com/tmcd82070/Rdistance/issues).
